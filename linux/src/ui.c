@@ -263,8 +263,8 @@ static void draw_text(cairo_t *cr, const char *s, PangoFontDescription *fd,
     pango_layout_set_font_description(l, fd);
     pango_layout_set_text(l, s, -1);
     pango_layout_set_width(l, (int)(r.w * PANGO_SCALE));
+    pango_layout_set_height(l, (int)(r.h * PANGO_SCALE));
     pango_layout_set_ellipsize(l, PANGO_ELLIPSIZE_END);
-    pango_layout_set_single_line_mode(l, TRUE);
     int pw = 0, ph = 0;
     pango_layout_get_pixel_size(l, &pw, &ph);
     double x = r.x;
