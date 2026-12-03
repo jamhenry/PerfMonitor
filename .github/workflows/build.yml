@@ -31,7 +31,7 @@ jobs:
           path: PerfMonitor-Linux-x86_64-V0.2.tar.gz
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
 
