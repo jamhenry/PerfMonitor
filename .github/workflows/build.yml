@@ -36,17 +36,20 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build
-        env:
-          MACOSX_DEPLOYMENT_TARGET: '11.0'
         run: |
           cd mac
-          rm -rf PerfMonitor.app
-          mkdir -p PerfMonitor.app/Contents/MacOS
+          rm -rf PerfMonitor.app build
+          mkdir -p PerfMonitor.app/Contents/MacOS build/x86_64 build/arm64
           cp Info.plist PerfMonitor.app/Contents/Info.plist
-          swiftc -O -swift-version 5 -arch x86_64 -arch arm64 \
+          swiftc -O -swift-version 5 -target x86_64-apple-macos11.0 \
             src/Config.swift src/Metrics.swift src/OverlayView.swift src/main.swift \
-            -o PerfMonitor.app/Contents/MacOS/PerfMonitor \
-            -framework Cocoa -framework IOKit
+            -o build/x86_64/PerfMonitor -framework Cocoa -framework IOKit
+          swiftc -O -swift-version 5 -target arm64-apple-macos11.0 \
+            src/Config.swift src/Metrics.swift src/OverlayView.swift src/main.swift \
+            -o build/arm64/PerfMonitor -framework Cocoa -framework IOKit
+          lipo -create build/x86_64/PerfMonitor build/arm64/PerfMonitor \
+            -output PerfMonitor.app/Contents/MacOS/PerfMonitor
+          lipo -info PerfMonitor.app/Contents/MacOS/PerfMonitor
           codesign --force --deep --sign - PerfMonitor.app
 
       - name: Package
