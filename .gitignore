@@ -5,3 +5,6 @@
 
 # 运行时状态
 Monitor.ini
+
+# CI 产物下载目录
+/_artifacts/

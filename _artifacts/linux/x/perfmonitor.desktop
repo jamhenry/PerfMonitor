@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=性能监控
-Comment=轻量级性能监控悬浮窗
-Exec=EXEC_PATH
-Terminal=false
-Categories=System;Monitor;
-StartupNotify=false
