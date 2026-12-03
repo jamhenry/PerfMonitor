@@ -106,8 +106,8 @@ cd linux
 
 预编译安装包由 GitHub Actions 在对应平台原生构建，见 [Releases](https://github.com/jamhenry/PerfMonitor/releases)。
 
-- **macOS**：下载 `PerfMonitor-Mac-V0.2.zip`（通用二进制，Apple Silicon / Intel），解压后将 `PerfMonitor.app` 拖入「应用程序」。首次打开如被 Gatekeeper 拦截：右键 → 打开，或执行 `xattr -dr com.apple.quarantine /Applications/PerfMonitor.app`。
-- **Linux**：下载 `PerfMonitor-Linux-x86_64-V0.2.tar.gz`，解压后执行 `./install.sh`（安装到 `~/.local/bin` 并注册应用菜单）。需要 GTK3 运行库（`sudo apt install libgtk-3-0`）与 glibc ≥ 2.35（Ubuntu 22.04+ / Debian 12+）。
+- **macOS**：下载 `PerfMonitor-Mac-V0.2.dmg`，打开后将 `PerfMonitor.app` 拖入「应用程序」。首次打开如被 Gatekeeper 拦截：右键 → 打开，或执行 `xattr -dr com.apple.quarantine /Applications/PerfMonitor.app`。
+- **Linux**：下载 `PerfMonitor-Linux-V0.2-amd64.deb`，执行 `sudo apt install ./PerfMonitor-Linux-V0.2-amd64.deb`，应用菜单中即可找到「性能监控」。需要 GTK3 运行库（`sudo apt install libgtk-3-0`）与 glibc ≥ 2.35（Ubuntu 22.04+ / Debian 12+）。
 
 ## 实现原理
 

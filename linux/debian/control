@@ -1,0 +1,10 @@
+Package: perfmonitor
+Version: 0.2.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libgtk-3-0
+Maintainer: jamhenry <1617027556@qq.com>
+Description: 轻量级性能监控悬浮窗
+ CPU / 内存 / 磁盘 / 网络四模块，三档尺寸切换，
+ 深色与液态玻璃双主题，数据来自 /proc 与 /sys，无第三方依赖。

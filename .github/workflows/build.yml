@@ -19,16 +19,22 @@ jobs:
           cd linux
           gcc -O2 -s -Wall -Wextra src/*.c $(pkg-config --cflags --libs gtk+-3.0) -lm -o perfmonitor
 
-      - name: Package
+      - name: Package deb
         run: |
           cd linux
-          chmod +x install.sh
-          tar czf ../PerfMonitor-Linux-x86_64-V0.2.tar.gz perfmonitor install.sh perfmonitor.desktop README.md
+          PKG=../debroot
+          rm -rf "$PKG"
+          mkdir -p "$PKG/DEBIAN" "$PKG/usr/bin" "$PKG/usr/share/applications"
+          install -m 755 perfmonitor "$PKG/usr/bin/perfmonitor"
+          sed 's|EXEC_PATH|perfmonitor|' perfmonitor.desktop > "$PKG/usr/share/applications/perfmonitor.desktop"
+          cp debian/control "$PKG/DEBIAN/control"
+          dpkg-deb --root-owner-group --build "$PKG" ../PerfMonitor-Linux-V0.2-amd64.deb
+          dpkg-deb --info ../PerfMonitor-Linux-V0.2-amd64.deb
 
       - uses: actions/upload-artifact@v4
         with:
           name: linux-package
-          path: PerfMonitor-Linux-x86_64-V0.2.tar.gz
+          path: PerfMonitor-Linux-V0.2-amd64.deb
 
   macos:
     runs-on: macos-15
@@ -52,13 +58,18 @@ jobs:
           lipo -info PerfMonitor.app/Contents/MacOS/PerfMonitor
           codesign --force --deep --sign - PerfMonitor.app
 
-      - name: Package
+      - name: Package dmg
         run: |
           cd mac
-          chmod +x PerfMonitor.app/Contents/MacOS/PerfMonitor
-          zip -qry ../PerfMonitor-Mac-V0.2.zip PerfMonitor.app
+          STAGE=../dmgstage
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          cp -R PerfMonitor.app "$STAGE/"
+          ln -s /Applications "$STAGE/Applications"
+          hdiutil create -volname "PerfMonitor" -srcfolder "$STAGE" -ov -format UDZO ../PerfMonitor-Mac-V0.2.dmg
+          ls -lh ../PerfMonitor-Mac-V0.2.dmg
 
       - uses: actions/upload-artifact@v4
         with:
           name: mac-package
-          path: PerfMonitor-Mac-V0.2.zip
+          path: PerfMonitor-Mac-V0.2.dmg
