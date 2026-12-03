@@ -1,0 +1,61 @@
+name: build-packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['V*']
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev pkg-config
+
+      - name: Build
+        run: |
+          cd linux
+          gcc -O2 -s -Wall -Wextra src/*.c $(pkg-config --cflags --libs gtk+-3.0) -lm -o perfmonitor
+
+      - name: Package
+        run: |
+          cd linux
+          chmod +x install.sh
+          tar czf ../PerfMonitor-Linux-x86_64-V0.2.tar.gz perfmonitor install.sh perfmonitor.desktop README.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-package
+          path: PerfMonitor-Linux-x86_64-V0.2.tar.gz
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        env:
+          MACOSX_DEPLOYMENT_TARGET: '11.0'
+        run: |
+          cd mac
+          rm -rf PerfMonitor.app
+          mkdir -p PerfMonitor.app/Contents/MacOS
+          cp Info.plist PerfMonitor.app/Contents/Info.plist
+          swiftc -O -swift-version 5 -arch x86_64 -arch arm64 \
+            src/Config.swift src/Metrics.swift src/OverlayView.swift src/main.swift \
+            -o PerfMonitor.app/Contents/MacOS/PerfMonitor \
+            -framework Cocoa -framework IOKit
+          codesign --force --deep --sign - PerfMonitor.app
+
+      - name: Package
+        run: |
+          cd mac
+          chmod +x PerfMonitor.app/Contents/MacOS/PerfMonitor
+          zip -qry ../PerfMonitor-Mac-V0.2.zip PerfMonitor.app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-package
+          path: PerfMonitor-Mac-V0.2.zip

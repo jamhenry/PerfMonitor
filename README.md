@@ -3,7 +3,7 @@
 轻量级桌面性能监控悬浮窗（仿 MSI Afterburner 风格），纯系统 API 实现、零第三方依赖。三档尺寸、深色 / 液态玻璃双主题，支持 Windows、macOS、Linux。
 
 - **Windows：v1.0**（完整版，含 GPU 模块）
-- **macOS / Linux：V0.1**（初版，按平台实际情况提供四个模块）
+- **macOS / Linux：V0.2**（提供可执行安装包，四模块）
 
 ## 截图
 
@@ -40,8 +40,8 @@
 | 平台 | 模块 | 技术栈 | 构建方式 | 状态 |
 |---|---|---|---|---|
 | Windows | CPU / GPU / 内存 / 磁盘 / 网络 | C#（WinForms，.NET Framework 4.x） | `build.bat`（系统自带 csc，无需安装工具链） | **v1.0** |
-| macOS | CPU / 内存 / 磁盘 / 网络 | Swift + AppKit + IOKit | [mac/build.sh](mac/build.sh)（swiftc） | V0.1 初版 |
-| Linux | CPU / 内存 / 磁盘 / 网络 | C + GTK3 + Cairo | [linux/build.sh](linux/build.sh)（gcc + gtk+-3.0） | V0.1 初版 |
+| macOS | CPU / 内存 / 磁盘 / 网络 | Swift + AppKit + IOKit | [mac/build.sh](mac/build.sh)（swiftc） | V0.2 |
+| Linux | CPU / 内存 / 磁盘 / 网络 | C + GTK3 + Cairo | [linux/build.sh](linux/build.sh)（gcc + gtk+-3.0） | V0.2 |
 
 > macOS / Linux 没有驱动无关的统一 GPU 利用率接口（`powermetrics` 需 root，`nvidia-smi` / `rocm-smi` 为厂商专用），因此按平台实际情况提供四个模块，详见 [mac/README.md](mac/README.md) 与 [linux/README.md](linux/README.md)。
 
@@ -101,6 +101,13 @@ cd linux
 ## 安装（Windows）
 
 双击 `MonitorSetup.exe` 安装到 `%LOCALAPPDATA%\Programs\PerfMonitor`，可选开机自启与桌面快捷方式；支持静默参数 `--silent`、`--startup=yes|no`、`--desktop=yes|no`、`--norun`。
+
+## 安装（macOS / Linux）
+
+预编译安装包由 GitHub Actions 在对应平台原生构建，见 [Releases](https://github.com/jamhenry/PerfMonitor/releases)。
+
+- **macOS**：下载 `PerfMonitor-Mac-V0.2.zip`（通用二进制，Apple Silicon / Intel），解压后将 `PerfMonitor.app` 拖入「应用程序」。首次打开如被 Gatekeeper 拦截：右键 → 打开，或执行 `xattr -dr com.apple.quarantine /Applications/PerfMonitor.app`。
+- **Linux**：下载 `PerfMonitor-Linux-x86_64-V0.2.tar.gz`，解压后执行 `./install.sh`（安装到 `~/.local/bin` 并注册应用菜单）。需要 GTK3 运行库（`sudo apt install libgtk-3-0`）与 glibc ≥ 2.35（Ubuntu 22.04+ / Debian 12+）。
 
 ## 实现原理
 
